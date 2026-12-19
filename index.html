@@ -55,6 +55,11 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sun)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:24px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.wa-demo-btn{grid-column:span 2;background:#16a34a;color:#fff;border:none;border-radius:12px;padding:13px 14px;font-size:.94rem;font-weight:700;cursor:pointer}
+.wa-demo-note{grid-column:span 2;text-align:center;font-size:.75rem;color:#475569;margin-top:-4px}
+.wa-sticky{background:#16a34a;color:#fff}
+@media(max-width:440px){.wa-demo-btn,.wa-demo-note{grid-column:span 1}}
 </style>
 </head>
 <body>
@@ -163,6 +168,8 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sun)}
 
 <p class="note" data-i="disc">Estimates only. Central subsidy: ₹30,000/kW up to 2 kW, ₹78,000 cap at 3 kW and above. State top-ups were checked in December 2026 and change often. Tariff and sunlight values are state averages. Confirm on pmsuryaghar.gov.in and with your state nodal agency before booking. This is not an official government site.</p>
 
+<div style="padding:0 14px 16px;max-width:680px;margin:0 auto"><button class="wa-demo-btn" id="waDemoBtn" onclick="sendDemoWhatsApp()">Book Free Roof Survey on WhatsApp (Demo)</button>
+<div class="wa-demo-note" id="waDemoNote">(Sample Vendor WhatsApp - replaced with your business number on your live site)</div></div>
 </main>
 
 <div class="sticky"><div class="wrap">
@@ -389,6 +396,12 @@ var cks = document.querySelectorAll(".ck");
 for (j = 0; j < cks.length; j++) { cks[j].onchange = score; }
 render();
 })();
+
+const DEMO_VENDOR_WHATSAPP = "919800000000";
+function sendDemoWhatsApp(){
+  const text = (typeof buildQuoteText==="function" ? buildQuoteText() : "PM Surya Ghar Solar Estimate Request") + "\n\nPlease share roof survey steps and final quote.";
+  window.open("https://wa.me/" + DEMO_VENDOR_WHATSAPP + "?text=" + encodeURIComponent(text), "_blank");
+}
 </script>
 </body>
 </html>
